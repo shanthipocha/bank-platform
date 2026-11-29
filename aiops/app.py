@@ -126,7 +126,7 @@ class H(BaseHTTPRequestHandler):
         data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         for al in data.get("alerts", []):
             fp = al.get("fingerprint", al["labels"].get("alertname"))
-            if al.get("status") != "firing" or time.time() - SEEN.get(fp, 0) < 3600:
+            if al.get("status") != "firing" or time.time() - SEEN.get(fp, 0) < 600:
                 continue
             SEEN[fp] = time.time()
             post_slack(al["labels"].get("severity", "warning"), analyse(al))
