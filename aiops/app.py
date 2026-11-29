@@ -88,7 +88,7 @@ def analyse(alert):
     l, a = alert["labels"], alert.get("annotations", {})
     ns = l.get("namespace", "default")
     target = l.get("statefulset") or l.get("deployment") or l.get("pod")
-    lines = [f"*AIOps context: {l.get('alertname')}*", a.get("summary", ""), a.get("description", "")]
+    lines = [f"*AIOps context [{l.get('cloud', '?')}/{l.get('cluster', '?')}]: {l.get('alertname')}*", a.get("summary", ""), a.get("description", "")]
     if ns != "default" or not target:
         lines.append("_Outside the default namespace or no target found; no context collected._")
     else:

@@ -1,0 +1,6 @@
+# Applied after kube-prometheus-values.yaml on kind.
+prometheus:
+  prometheusSpec:
+    externalLabels:
+      cloud: local
+      cluster: kind-bank
