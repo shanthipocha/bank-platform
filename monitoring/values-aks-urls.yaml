@@ -1,0 +1,2 @@
+grafana: { grafana.ini: { server: { root_url: "http://bank-shanthi-grafana.canadacentral.cloudapp.azure.com/" } } }
+alertmanager: { alertmanagerSpec: { externalUrl: "http://bank-shanthi-alerts.canadacentral.cloudapp.azure.com:9093" } }

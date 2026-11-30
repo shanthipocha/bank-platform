@@ -221,3 +221,7 @@ gha-creds-*.json
 *.tfvars
 crash.log
 tfplan
+
+# Azure files containing my public IP
+monitoring/values-aks-access.yaml
+monitoring/elk/elastic-stack-aks.yaml
