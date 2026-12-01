@@ -1,0 +1,12 @@
+# Applied after kube-prometheus-values.yaml on GKE.
+nodeExporter:
+  enabled: true
+prometheus:
+  prometheusSpec:
+    retention: 1d
+    resources:
+      requests: { cpu: 200m, memory: 600Mi }
+      limits: { memory: 1500Mi }
+    externalLabels:
+      cloud: gcp
+      cluster: bank-gke

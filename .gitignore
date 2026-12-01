@@ -225,3 +225,5 @@ tfplan
 # Azure files containing my public IP
 monitoring/values-aks-access.yaml
 monitoring/elk/elastic-stack-aks.yaml
+monitoring/values-gke-access.yaml
+infra/gcp/endpoints/openapi.yaml
